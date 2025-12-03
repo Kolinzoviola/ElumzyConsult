@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Phone } from "lucide-react";
-import { openWhatsApp } from "@/lib/whatsapp";
+import { Link } from "wouter";
 
 export function BookingCTA() {
   return (
@@ -16,14 +16,15 @@ export function BookingCTA() {
           Don't let joint pain hold you back. Book your consultation today and get expert advice instantly via WhatsApp.
         </p>
         
-        <Button 
-          size="lg" 
-          onClick={() => openWhatsApp("I want to schedule an appointment.")}
-          className="bg-white text-blue-600 hover:bg-blue-50 hover:text-blue-700 h-16 px-10 rounded-full text-lg font-bold shadow-2xl shadow-blue-900/20 transition-all transform hover:scale-105"
-        >
-          <Phone className="w-5 h-5 mr-2" />
-          Chat on WhatsApp
-        </Button>
+        <Link href="/booking">
+          <Button 
+            size="lg" 
+            className="bg-white text-blue-600 hover:bg-blue-50 hover:text-blue-700 h-16 px-10 rounded-full text-lg font-bold shadow-2xl shadow-blue-900/20 transition-all transform hover:scale-105"
+          >
+            <Phone className="w-5 h-5 mr-2" />
+            Book Now
+          </Button>
+        </Link>
         
         <p className="mt-6 text-blue-200 text-sm">
           Average response time: &lt; 15 minutes

@@ -32,17 +32,21 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            <a href="#services" className="text-slate-600 hover:text-primary font-medium transition-colors">Services</a>
-            <a href="#specialists" className="text-slate-600 hover:text-primary font-medium transition-colors">Specialists</a>
-            <a href="#testimonials" className="text-slate-600 hover:text-primary font-medium transition-colors">Testimonials</a>
+            <a href="/#services" className="text-slate-600 hover:text-primary font-medium transition-colors">Services</a>
+            <a href="/#specialists" className="text-slate-600 hover:text-primary font-medium transition-colors">Specialists</a>
+            <a href="/#testimonials" className="text-slate-600 hover:text-primary font-medium transition-colors">Testimonials</a>
+            <Link href="/admin">
+              <a className="text-slate-600 hover:text-primary font-medium transition-colors">Admin</a>
+            </Link>
             
-            <Button 
-              onClick={handleBookNow}
-              className="bg-primary hover:bg-blue-700 text-white font-semibold rounded-full px-6 shadow-lg shadow-blue-200 transition-all hover:shadow-blue-300"
-            >
-              <Phone className="w-4 h-4 mr-2" />
-              Book via WhatsApp
-            </Button>
+            <Link href="/booking">
+              <Button 
+                className="bg-primary hover:bg-blue-700 text-white font-semibold rounded-full px-6 shadow-lg shadow-blue-200 transition-all hover:shadow-blue-300"
+              >
+                <Phone className="w-4 h-4 mr-2" />
+                Book Appointment
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -62,36 +66,43 @@ export function Navbar() {
         <div className="md:hidden absolute top-20 left-0 w-full bg-white border-b border-slate-100 shadow-lg animate-in slide-in-from-top-5 duration-200">
           <div className="flex flex-col p-4 gap-4">
             <a 
-              href="#services" 
+              href="/#services" 
               className="text-lg font-medium text-slate-600 hover:text-primary px-2 py-1"
               onClick={() => setIsOpen(false)}
             >
               Services
             </a>
             <a 
-              href="#specialists" 
+              href="/#specialists" 
               className="text-lg font-medium text-slate-600 hover:text-primary px-2 py-1"
               onClick={() => setIsOpen(false)}
             >
               Specialists
             </a>
             <a 
-              href="#testimonials" 
+              href="/#testimonials" 
               className="text-lg font-medium text-slate-600 hover:text-primary px-2 py-1"
               onClick={() => setIsOpen(false)}
             >
               Testimonials
             </a>
-            <Button 
-              onClick={() => {
-                handleBookNow();
-                setIsOpen(false);
-              }}
-              className="w-full bg-primary text-white mt-2"
-            >
-              <Phone className="w-4 h-4 mr-2" />
-              Book Appointment
-            </Button>
+            <Link href="/admin">
+              <a 
+                className="text-lg font-medium text-slate-600 hover:text-primary px-2 py-1"
+                onClick={() => setIsOpen(false)}
+              >
+                Admin
+              </a>
+            </Link>
+            <Link href="/booking">
+              <Button 
+                onClick={() => setIsOpen(false)}
+                className="w-full bg-primary text-white mt-2"
+              >
+                <Phone className="w-4 h-4 mr-2" />
+                Book Appointment
+              </Button>
+            </Link>
           </div>
         </div>
       )}

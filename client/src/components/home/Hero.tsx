@@ -1,8 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ShieldCheck, Clock, Video } from "lucide-react";
-import { openWhatsApp } from "@/lib/whatsapp";
+import { Link } from "wouter";
 import heroImage from "@assets/generated_images/modern_orthopaedic_clinic_hero_image_with_a_doctor_and_digital_elements.png";
-import { motion } from "framer-motion";
 
 export function Hero() {
   return (
@@ -34,14 +33,15 @@ export function Hero() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button 
-                size="lg" 
-                className="bg-primary hover:bg-blue-700 text-white text-lg h-14 px-8 rounded-full shadow-xl shadow-blue-200 hover:shadow-blue-300 transition-all"
-                onClick={() => openWhatsApp("I'm interested in a consultation.")}
-              >
-                Book Consultation
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
+              <Link href="/booking">
+                <Button 
+                  size="lg" 
+                  className="bg-primary hover:bg-blue-700 text-white text-lg h-14 px-8 rounded-full shadow-xl shadow-blue-200 hover:shadow-blue-300 transition-all"
+                >
+                  Book Consultation
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
               
               <Button 
                 variant="outline" 

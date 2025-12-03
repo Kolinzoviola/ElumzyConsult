@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { openWhatsApp } from "@/lib/whatsapp";
+import { Link } from "wouter";
 import { CheckCircle2 } from "lucide-react";
 
 export function DoctorProfile() {
@@ -37,12 +37,13 @@ export function DoctorProfile() {
               </ul>
 
               <div className="pt-6">
-                <Button 
-                  onClick={() => openWhatsApp("I would like to consult with Dr. Adewale.")}
-                  className="bg-white text-slate-900 hover:bg-blue-50 hover:text-primary font-bold rounded-full px-8 h-12"
-                >
-                  Book Consultation
-                </Button>
+                <Link href="/booking">
+                  <Button 
+                    className="bg-white text-slate-900 hover:bg-blue-50 hover:text-primary font-bold rounded-full px-8 h-12"
+                  >
+                    Book Consultation
+                  </Button>
+                </Link>
               </div>
             </div>
             
