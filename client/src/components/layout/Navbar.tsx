@@ -2,32 +2,25 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Phone, Menu, X } from "lucide-react";
 import { useState } from "react";
-import { openWhatsApp } from "@/lib/whatsapp";
 import logoIcon from "@assets/generated_images/orthopaedic_clinic_logo_icon.png";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-
-  const handleBookNow = () => {
-    openWhatsApp("Hello, I would like to book an appointment with OrthoCare.");
-  };
 
   return (
     <nav className="fixed w-full bg-white/80 backdrop-blur-md z-50 border-b border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link href="/">
-            <a className="flex items-center gap-3 cursor-pointer">
-              <img 
-                src={logoIcon} 
-                alt="OrthoCare Logo" 
-                className="h-10 w-10 rounded-lg object-cover shadow-sm"
-              />
-              <span className="font-heading font-bold text-2xl text-slate-900 tracking-tight">
-                OrthoCare
-              </span>
-            </a>
+          <Link href="/" className="flex items-center gap-3 cursor-pointer">
+            <img 
+              src={logoIcon} 
+              alt="OrthoCare Logo" 
+              className="h-10 w-10 rounded-lg object-cover shadow-sm"
+            />
+            <span className="font-heading font-bold text-2xl text-slate-900 tracking-tight">
+              OrthoCare
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -35,8 +28,8 @@ export function Navbar() {
             <a href="/#services" className="text-slate-600 hover:text-primary font-medium transition-colors">Services</a>
             <a href="/#specialists" className="text-slate-600 hover:text-primary font-medium transition-colors">Specialists</a>
             <a href="/#testimonials" className="text-slate-600 hover:text-primary font-medium transition-colors">Testimonials</a>
-            <Link href="/admin">
-              <a className="text-slate-600 hover:text-primary font-medium transition-colors">Admin</a>
+            <Link href="/admin" className="text-slate-600 hover:text-primary font-medium transition-colors">
+              Admin
             </Link>
             
             <Link href="/booking">
@@ -86,17 +79,15 @@ export function Navbar() {
             >
               Testimonials
             </a>
-            <Link href="/admin">
-              <a 
-                className="text-lg font-medium text-slate-600 hover:text-primary px-2 py-1"
-                onClick={() => setIsOpen(false)}
-              >
-                Admin
-              </a>
+            <Link 
+              href="/admin"
+              className="text-lg font-medium text-slate-600 hover:text-primary px-2 py-1"
+              onClick={() => setIsOpen(false)}
+            >
+              Admin
             </Link>
-            <Link href="/booking">
+            <Link href="/booking" onClick={() => setIsOpen(false)}>
               <Button 
-                onClick={() => setIsOpen(false)}
                 className="w-full bg-primary text-white mt-2"
               >
                 <Phone className="w-4 h-4 mr-2" />

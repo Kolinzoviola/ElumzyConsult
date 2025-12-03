@@ -14,19 +14,19 @@ export function DoctorProfile() {
           <div className="relative z-10 grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-white">
-                Meet Dr. Adewale
+                Meet Dr. Elumelu
               </h2>
               <p className="text-blue-200 text-xl font-medium">Chief Orthopaedic Consultant</p>
               
               <p className="text-slate-300 leading-relaxed">
-                With over 15 years of experience in sports medicine and joint replacement surgery, Dr. Adewale brings world-class orthopaedic expertise directly to your screen. He has treated over 5,000 patients and is a pioneer in telemedicine for post-operative care.
+                With over 15 years of specialized experience in musculoskeletal infections and orthopaedic oncology, Dr. Elumelu brings world-class expertise directly to your screen. He has treated thousands of patients and is a pioneer in telemedicine for complex orthopaedic conditions.
               </p>
 
               <ul className="space-y-3">
                 {[
                   "Fellow, West African College of Surgeons",
                   "Member, Nigerian Orthopaedic Association",
-                  "Specialist in Minimally Invasive Surgery",
+                  "Specialist in Musculoskeletal Infections & Oncology",
                   "15+ Years Clinical Experience"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-slate-200">
@@ -47,10 +47,10 @@ export function DoctorProfile() {
               </div>
             </div>
             
-            {/* Placeholder for Doctor Image - Using a div for now as we used the generated image for hero */}
+            {/* Placeholder for Doctor Image */}
             <div className="relative h-[400px] bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 flex items-center justify-center group">
                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-60" />
-               <p className="text-slate-500 font-medium">Dr. Adewale Portrait</p>
+               <p className="text-slate-500 font-medium">Dr. Elumelu Portrait</p>
             </div>
           </div>
         </div>
